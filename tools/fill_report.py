@@ -106,20 +106,41 @@ def fill_table(table, rows):
 
 
 def put_images(cell, paths, width_cm=15.0):
+    from PIL import Image
+    from docx.enum.text import WD_ALIGN_PARAGRAPH
+    tbl = cell._tc.getparent().getparent()
+    # Set tblW, gridCol, and tcW to 9072 dxa (16.0 cm) so LibreOffice never clips images
+    for tblW in tbl.findall('.//' + qn('w:tblW')):
+        tblW.set(qn('w:w'), '9072')
+        tblW.set(qn('w:type'), 'dxa')
+    for gc in tbl.findall('.//' + qn('w:gridCol')):
+        gc.set(qn('w:w'), '9072')
+    for tcW in tbl.findall('.//' + qn('w:tcW')):
+        tcW.set(qn('w:w'), '9072')
+        tcW.set(qn('w:type'), 'dxa')
+
     if isinstance(paths, str):
         paths = [paths]
+    max_h = 8.2 if len(paths) > 1 else 10.5
+    max_w = 15.0
+
+    def best_w(img_path):
+        im_w, im_h = Image.open(img_path).size
+        aspect = im_w / float(im_h)
+        w = min(max_w, max_h * aspect)
+        return Cm(w)
+
     for extra in cell.paragraphs[1:]:
         extra._p.getparent().remove(extra._p)
     p = cell.paragraphs[0]
     for r in p.runs:
         r.text = ''
-    from docx.enum.text import WD_ALIGN_PARAGRAPH
     p.alignment = WD_ALIGN_PARAGRAPH.CENTER
-    p.add_run().add_picture(paths[0], width=Cm(width_cm))
+    p.add_run().add_picture(paths[0], width=best_w(paths[0]))
     for path in paths[1:]:
         np_ = cell.add_paragraph()
         np_.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        np_.add_run().add_picture(path, width=Cm(width_cm))
+        np_.add_run().add_picture(path, width=best_w(path))
 
 
 def main():
