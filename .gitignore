@@ -4,3 +4,5 @@ __pycache__/
 bags/
 report/*.pdf
 results/*.tmp
+report/signature.png
+report/Laporan_*.docx

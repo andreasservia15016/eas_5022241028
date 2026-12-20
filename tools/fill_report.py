@@ -193,6 +193,11 @@ def main():
                 p.runs[0].text = 'Surabaya, 20 Desember 2026'
                 for r in p.runs[1:]:
                     r.text = ''
+            elif p.text.strip() == '(tanda tangan)' and 'signature_image' in c:
+                for r in p.runs:
+                    r.text = ''
+                p.runs[0].font.italic = False
+                p.add_run().add_picture(c['signature_image'], width=Cm(4.2))
 
     # paragraf tambahan setelah caption
     for prefix, texts in c.get('after', {}).items():
