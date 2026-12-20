@@ -69,4 +69,4 @@ Titik patroli ada di `config/patrol_points.yaml` (frame `map`, meter/radian).
 | patrol_logger   | /amcl_pose, /obstacle_status | /robot_path, /patrol_markers | – |
 
 ## Penggunaan AI
-Antigravity (agen AI) dipakai untuk membantu menulis kode node ROS, skrip analisis, dan menyusun draf laporan. Seluruh kode dijalankan dan diuji pada simulasi Gazebo; seluruh angka dan gambar berasal dari hasil eksekusi aktual pada `mapping.bag`, `mission.bag`, dan log sistem.
+Alat bantu AI (Antigravity) digunakan untuk membantu penulisan dan debugging kode, skrip analisis, diagram, serta draf laporan. Seluruh hasil dijalankan dan diverifikasi pada simulasi Gazebo.

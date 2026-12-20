@@ -2,7 +2,7 @@ danger_events: 0
 points:
 - attempts: 1
   detail: SUCCEEDED
-  duration_s: 19.0
+  duration_s: 18.8
   name: P1
   'no': 1
   room: Ruang Tengah Utara
@@ -12,7 +12,7 @@ points:
   yaw: 1.57
 - attempts: 1
   detail: SUCCEEDED
-  duration_s: 25.6
+  duration_s: 25.2
   name: P2
   'no': 2
   room: Kamar Tidur 1
@@ -22,7 +22,7 @@ points:
   yaw: 3.14
 - attempts: 1
   detail: SUCCEEDED
-  duration_s: 31.2
+  duration_s: 30.7
   name: P3
   'no': 3
   room: Kamar Tidur 2
@@ -32,7 +32,7 @@ points:
   yaw: -1.57
 - attempts: 1
   detail: SUCCEEDED
-  duration_s: 45.2
+  duration_s: 49.6
   name: P4
   'no': 4
   room: Ruang Tengah Selatan
@@ -42,7 +42,7 @@ points:
   yaw: 0.0
 - attempts: 1
   detail: SUCCEEDED
-  duration_s: 3.8
+  duration_s: 3.5
   name: HOME
   'no': 5
   room: Titik awal
@@ -50,4 +50,4 @@ points:
   x: -3.0
   y: 1.0
   yaw: 0.0
-total_time_s: 126.8
+total_time_s: 137.8

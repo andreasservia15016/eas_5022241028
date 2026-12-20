@@ -9,7 +9,7 @@
   "signature_name": "Andreas Agung Servia Pintarta / 5022241028",
   "gray": {
     "ai": [
-      "Antigravity (agen AI) digunakan untuk membantu menyusun kode node ROS, skrip analisis rosbag, serta draf laporan dan dokumentasi. Seluruh kode dijalankan dan diuji secara langsung pada simulasi Gazebo ROS Noetic, dan seluruh angka, tabel, serta grafik berasal dari hasil eksekusi aktual yang diperiksa terhadap berkas rosbag (mapping.bag dan mission.bag) serta log sistem."
+      "Pada pengerjaan EAS ini saya menggunakan alat bantu AI (Antigravity) untuk membantu menulis dan men-debug kode node ROS, skrip analisis rosbag, pembuatan diagram, serta penyusunan draf laporan dan README. Seluruh kode dijalankan dan diuji pada simulasi Gazebo di komputer saya, dan angka, tabel, serta grafik pada laporan berasal dari hasil eksekusi aktual (mapping.bag, mission.bag, dan log sistem) yang telah saya periksa."
     ],
     "s1_1": [
       "Sistem patroli otonom TurtleBot3 Burger dirancang mengikuti arsitektur Sense-Think-Act. Pada tahap Sense, sensor simulasi Gazebo (LiDAR LDS-01, encoder roda, dan IMU) diakuisisi menjadi topik /scan, /odom, /imu, dan /tf. Node safety_monitor dan costmap_2d memproses /scan untuk mendeteksi rintangan, sementara amcl dan map_server melakukan lokalisasi terhadap peta statis.",
@@ -54,49 +54,225 @@
   },
   "tables": {
     "1": [
-      ["Sistem operasi", "Ubuntu 20.04 LTS (Focal Fossa)"],
-      ["Versi ROS", "ROS 1 Noetic Ninjemys (rosversion 1.17.4)"],
-      ["Model TurtleBot3", "TurtleBot3 Burger (TURTLEBOT3_MODEL=burger)"],
-      ["Dunia Gazebo", "turtlebot3_house (turtlebot3_gazebo)"],
-      ["Paket SLAM & navigasi", "gmapping, amcl, map_server, move_base (NavfnROS & DWAPlannerROS)"],
-      ["Spesifikasi komputer", "12th Gen Intel Core i5-12450HX (12 core), RAM 11 GiB, RTX 3050"]
+      [
+        "Sistem operasi",
+        "Ubuntu 20.04 LTS (Focal Fossa)"
+      ],
+      [
+        "Versi ROS",
+        "ROS 1 Noetic Ninjemys (rosversion 1.17.4)"
+      ],
+      [
+        "Model TurtleBot3",
+        "TurtleBot3 Burger (TURTLEBOT3_MODEL=burger)"
+      ],
+      [
+        "Dunia Gazebo",
+        "turtlebot3_house (turtlebot3_gazebo)"
+      ],
+      [
+        "Paket SLAM & navigasi",
+        "gmapping, amcl, map_server, move_base (NavfnROS & DWAPlannerROS)"
+      ],
+      [
+        "Spesifikasi komputer",
+        "12th Gen Intel Core i5-12450HX (12 core), RAM 11 GiB, RTX 3050"
+      ]
     ],
     "3": [
-      ["Sensor", "gazebo_ros (LDS-01, DiffDrive, IMU)", "Dunia simulasi & perintah roda", "Data mentah LiDAR, encoder, IMU"],
-      ["Akuisisi", "gazebo (turtlebot3_gazebo)", "Data mentah sensor", "/scan, /odom, /imu, /tf"],
-      ["Persepsi", "safety_monitor, costmap_2d (move_base)", "/scan", "/obstacle_status, costmap 2D"],
-      ["Lokalisasi", "amcl, map_server", "/scan, /odom, /map, /tf", "/amcl_pose, TF map -> odom"],
-      ["Perencanaan", "move_base (NavfnROS & DWAPlannerROS)", "Goal, costmap, pose", "Jalur global & lokal"],
-      ["Keputusan", "mission_manager (eas_5022241028)", "Titik YAML/srv, hasil goal, /obstacle_status", "Goal move_base, /patrol_status"],
-      ["Kontrol", "DWAPlannerROS (move_base)", "Jalur lokal, /odom", "/cmd_vel (Twist)"],
-      ["Aktuator", "DiffDrive plugin (turtlebot3_gazebo)", "/cmd_vel", "Gerak roda robot di Gazebo"]
+      [
+        "Sensor",
+        "gazebo_ros (LDS-01, DiffDrive, IMU)",
+        "Dunia simulasi & perintah roda",
+        "Data mentah LiDAR, encoder, IMU"
+      ],
+      [
+        "Akuisisi",
+        "gazebo (turtlebot3_gazebo)",
+        "Data mentah sensor",
+        "/scan, /odom, /imu, /tf"
+      ],
+      [
+        "Persepsi",
+        "safety_monitor, costmap_2d (move_base)",
+        "/scan",
+        "/obstacle_status, costmap 2D"
+      ],
+      [
+        "Lokalisasi",
+        "amcl, map_server",
+        "/scan, /odom, /map, /tf",
+        "/amcl_pose, TF map -> odom"
+      ],
+      [
+        "Perencanaan",
+        "move_base (NavfnROS & DWAPlannerROS)",
+        "Goal, costmap, pose",
+        "Jalur global & lokal"
+      ],
+      [
+        "Keputusan",
+        "mission_manager (eas_5022241028)",
+        "Titik YAML/srv, hasil goal, /obstacle_status",
+        "Goal move_base, /patrol_status"
+      ],
+      [
+        "Kontrol",
+        "DWAPlannerROS (move_base)",
+        "Jalur lokal, /odom",
+        "/cmd_vel (Twist)"
+      ],
+      [
+        "Aktuator",
+        "DiffDrive plugin (turtlebot3_gazebo)",
+        "/cmd_vel",
+        "Gerak roda robot di Gazebo"
+      ]
     ],
     "8": [
-      ["mission_manager", "Mengelola urutan titik patroli & kirim goal ke move_base", "/obstacle_status", "/patrol_status, /initialpose", "srv: /start_patrol, /stop_patrol; action: /move_base"],
-      ["safety_monitor", "Membaca /scan & publish status rintangan terdekat", "/scan", "/obstacle_status", "-"],
-      ["patrol_logger", "Merekam jalur RViz, marker titik, & metrik misi", "/amcl_pose, /obstacle_status", "/robot_path, /patrol_markers", "-"]
+      [
+        "mission_manager",
+        "Mengelola urutan titik patroli & kirim goal ke move_base",
+        "/obstacle_status",
+        "/patrol_status, /initialpose",
+        "srv: /start_patrol, /stop_patrol; action: /move_base"
+      ],
+      [
+        "safety_monitor",
+        "Membaca /scan & publish status rintangan terdekat",
+        "/scan",
+        "/obstacle_status",
+        "-"
+      ],
+      [
+        "patrol_logger",
+        "Merekam jalur RViz, marker titik, & metrik misi",
+        "/amcl_pose, /obstacle_status",
+        "/robot_path, /patrol_markers",
+        "-"
+      ]
     ],
     "10": [
-      ["/scan", "Topic", "sensor_msgs/LaserScan", "Aliran data sensor kontinu ~5 Hz ke banyak node tanpa perlu balasan"],
-      ["/obstacle_status", "Topic", "eas_5022241028/ObstacleStatus", "Status rintangan periodik satu-ke-banyak untuk pemantauan non-blocking"],
-      ["/move_base", "Action", "move_base_msgs/MoveBaseAction", "Tugas navigasi berdurasi lama yang butuh feedback, cancel, dan timeout"],
-      ["/start_patrol, /stop_patrol", "Service", "StartPatrol, std_srvs/Trigger", "Perintah sinkron sekali jalan yang butuh konfirmasi sukses/gagal langsung"],
-      ["/patrol_status, /robot_path, /patrol_markers", "Topic (latched)", "String, Path, MarkerArray", "Status/visualisasi agar RViz yang dibuka belakangan tetap menerima data terakhir"],
-      ["/cmd_vel", "Topic", "geometry_msgs/Twist", "Perintah kecepatan kontinu berfrekuensi tinggi dari DWA ke aktuator"]
+      [
+        "/scan",
+        "Topic",
+        "sensor_msgs/LaserScan",
+        "Aliran data sensor kontinu ~5 Hz ke banyak node tanpa perlu balasan"
+      ],
+      [
+        "/obstacle_status",
+        "Topic",
+        "eas_5022241028/ObstacleStatus",
+        "Status rintangan periodik satu-ke-banyak untuk pemantauan non-blocking"
+      ],
+      [
+        "/move_base",
+        "Action",
+        "move_base_msgs/MoveBaseAction",
+        "Tugas navigasi berdurasi lama yang butuh feedback, cancel, dan timeout"
+      ],
+      [
+        "/start_patrol, /stop_patrol",
+        "Service",
+        "StartPatrol, std_srvs/Trigger",
+        "Perintah sinkron sekali jalan yang butuh konfirmasi sukses/gagal langsung"
+      ],
+      [
+        "/patrol_status, /robot_path, /patrol_markers",
+        "Topic (latched)",
+        "String, Path, MarkerArray",
+        "Status/visualisasi agar RViz yang dibuka belakangan tetap menerima data terakhir"
+      ],
+      [
+        "/cmd_vel",
+        "Topic",
+        "geometry_msgs/Twist",
+        "Perintah kecepatan kontinu berfrekuensi tinggi dari DWA ke aktuator"
+      ]
     ],
     "14": [
-      ["1", "Ruang Tengah Utara", "-1.5", "4.2", "1.57", "tercapai (19.2 s)"],
-      ["2", "Kamar Tidur 1", "-6.2", "4.2", "3.14", "tercapai (25.3 s)"],
-      ["3", "Kamar Tidur 2", "-6.3", "-2.0", "-1.57", "tercapai (29.5 s)"],
-      ["4", "Ruang Tengah Selatan", "-2.0", "0.8", "0.00", "tercapai (48.8 s)"],
-      ["5", "HOME (Titik awal)", "-3.0", "1.0", "0.00", "tercapai (3.6 s)"]
+      [
+        "1",
+        "Ruang Tengah Utara",
+        "-1.5",
+        "4.2",
+        "1.57",
+        "tercapai (19.2 s)"
+      ],
+      [
+        "2",
+        "Kamar Tidur 1",
+        "-6.2",
+        "4.2",
+        "3.14",
+        "tercapai (25.3 s)"
+      ],
+      [
+        "3",
+        "Kamar Tidur 2",
+        "-6.3",
+        "-2.0",
+        "-1.57",
+        "tercapai (29.5 s)"
+      ],
+      [
+        "4",
+        "Ruang Tengah Selatan",
+        "-2.0",
+        "0.8",
+        "0.00",
+        "tercapai (48.8 s)"
+      ],
+      [
+        "5",
+        "HOME (Titik awal)",
+        "-3.0",
+        "1.0",
+        "0.00",
+        "tercapai (3.6 s)"
+      ]
     ],
     "18": [
-      ["0.00", "0.00008", "0.99999", "0.000158", "0.000158", "0.00e+00"],
-      ["45.73", "0.10843", "0.99410", "0.217296", "0.217296", "5.55e-17"],
-      ["91.47", "-0.80227", "0.59694", "-1.862213", "-1.862213", "0.00e+00"],
-      ["137.20", "-0.03302", "0.99945", "-0.066053", "-0.066053", "0.00e+00"],
-      ["182.97", "-0.03358", "0.99943", "-0.067181", "-0.067181", "1.39e-17"]
+      [
+        "0.00",
+        "0.00008",
+        "0.99999",
+        "0.000158",
+        "0.000158",
+        "0.00e+00"
+      ],
+      [
+        "45.73",
+        "0.10843",
+        "0.99410",
+        "0.217296",
+        "0.217296",
+        "5.55e-17"
+      ],
+      [
+        "91.47",
+        "-0.80227",
+        "0.59694",
+        "-1.862213",
+        "-1.862213",
+        "0.00e+00"
+      ],
+      [
+        "137.20",
+        "-0.03302",
+        "0.99945",
+        "-0.066053",
+        "-0.066053",
+        "0.00e+00"
+      ],
+      [
+        "182.97",
+        "-0.03358",
+        "0.99943",
+        "-0.067181",
+        "-0.067181",
+        "1.39e-17"
+      ]
     ]
   },
   "code": {
@@ -134,6 +310,9 @@
       "string message",
       "uint32 num_points"
     ],
+    "11": [
+      "roslaunch eas_5022241028 eas_patrol.launch"
+    ],
     "15": [
       "# config/patrol_points.yaml",
       "home:",
@@ -155,7 +334,10 @@
     "6": "figures/frames-1.png",
     "13": "figures/map_for_report.png",
     "17": "figures/rviz_mission.png",
-    "19": ["figures/trajectory.png", "figures/map_odom_offset.png"]
+    "19": [
+      "figures/trajectory.png",
+      "figures/map_odom_offset.png"
+    ]
   },
   "after": {
     "Gambar 1.2": [
