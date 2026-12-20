@@ -1,0 +1,9 @@
+move_base:
+  global_costmap:
+    inflation_layer:
+      inflation_radius: 0.50
+      cost_scaling_factor: 5.0
+  local_costmap:
+    inflation_layer:
+      inflation_radius: 0.50
+      cost_scaling_factor: 5.0

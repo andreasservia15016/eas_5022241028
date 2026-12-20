@@ -1,0 +1,15 @@
+# Semua koordinat dalam frame "map" (meter), yaw dalam radian.
+# Frame map berawal di posisi robot saat gmapping dimulai (= posisi spawn Gazebo),
+# sehingga titik awal robot = (0, 0, 0) selama spawn tidak diubah.
+home:
+  name: HOME
+  room: Titik awal
+  x: 0.0
+  y: 0.0
+  yaw: 0.0
+
+patrol_points:
+  - {name: P1, room: TODO-RUANG-A, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
+  - {name: P2, room: TODO-RUANG-B, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
+  - {name: P3, room: TODO-RUANG-C, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
+  - {name: P4, room: TODO-RUANG-A, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN

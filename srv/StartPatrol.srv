@@ -1,0 +1,9 @@
+# Memulai misi patroli.
+# points kosong  -> pakai daftar titik dari parameter/YAML (config/patrol_points.yaml)
+# points terisi  -> pakai titik dari request (frame_id pada header tiap pose, umumnya "map")
+geometry_msgs/PoseStamped[] points
+bool skip_return_home      # false (default) = setelah titik terakhir kembali ke titik awal
+---
+bool success
+string message
+uint32 num_points

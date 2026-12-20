@@ -1,0 +1,6 @@
+*.bag
+__pycache__/
+*.pyc
+bags/
+report/*.pdf
+results/*.tmp

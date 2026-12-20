@@ -1,0 +1,51 @@
+<?xml version="1.0"?>
+<!-- Satu perintah: lokalisasi (map_server + amcl) + navigasi (move_base) + semua node misi.
+     Gazebo dan RViz boleh dijalankan terpisah.
+       roslaunch eas_5022241028 eas_patrol.launch                       (Gazebo sudah jalan)
+       roslaunch eas_5022241028 eas_patrol.launch with_gazebo:=true     (sekaligus Gazebo)
+-->
+<launch>
+  <arg name="model"       default="burger"/>
+  <arg name="map_file"    default="$(find eas_5022241028)/maps/map.yaml"/>
+  <arg name="points_file" default="$(find eas_5022241028)/config/patrol_points.yaml"/>
+  <arg name="open_rviz"   default="true"/>
+  <arg name="auto_start"  default="true"/>
+  <arg name="with_gazebo" default="false"/>
+  <arg name="record"      default="false"/>
+  <arg name="bag_file"    default="$(find eas_5022241028)/bags/mission.bag"/>
+
+  <include if="$(arg with_gazebo)"
+           file="$(find turtlebot3_gazebo)/launch/turtlebot3_house.launch"/>
+
+  <!-- map_server + amcl + move_base (+ RViz, robot_state_publisher) bawaan paket TB3 -->
+  <include file="$(find turtlebot3_navigation)/launch/turtlebot3_navigation.launch">
+    <arg name="model"     value="$(arg model)"/>
+    <arg name="map_file"  value="$(arg map_file)"/>
+    <arg name="open_rviz" value="$(arg open_rviz)"/>
+  </include>
+
+  <!-- override parameter costmap (dimuat SETELAH include agar menang) -->
+  <rosparam file="$(find eas_5022241028)/config/nav_overrides.yaml" command="load"/>
+
+  <!-- node misi buatan sendiri -->
+  <node pkg="eas_5022241028" type="safety_monitor.py" name="safety_monitor" output="screen">
+    <param name="danger_distance" value="0.25"/>
+    <param name="warn_distance"   value="0.50"/>
+  </node>
+
+  <node pkg="eas_5022241028" type="patrol_logger.py" name="patrol_logger" output="screen">
+    <param name="metrics_file" value="$(find eas_5022241028)/results/metrics.yaml"/>
+  </node>
+
+  <node pkg="eas_5022241028" type="mission_manager.py" name="mission_manager" output="screen">
+    <rosparam file="$(arg points_file)" command="load"/>   <!-- home + patrol_points -->
+    <param name="auto_start"    value="$(arg auto_start)"/>
+    <param name="start_delay"   value="8.0"/>
+    <param name="goal_timeout"  value="120.0"/>
+    <param name="max_retries"   value="1"/>
+    <param name="result_file"   value="$(find eas_5022241028)/results/mission_result.yaml"/>
+  </node>
+
+  <node if="$(arg record)" pkg="rosbag" type="record" name="rosbag_mission" output="screen"
+        args="-O $(arg bag_file) /odom /amcl_pose /scan /cmd_vel /tf /tf_static /patrol_status /obstacle_status"/>
+</launch>
