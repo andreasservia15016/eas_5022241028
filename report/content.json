@@ -9,7 +9,7 @@
   "signature_name": "Andreas Agung Servia Pintarta / 5022241028",
   "gray": {
     "ai": [
-      "Pada pengerjaan EAS ini saya menggunakan alat bantu AI (Antigravity) untuk membantu menulis dan men-debug kode node ROS, skrip analisis rosbag, pembuatan diagram, serta penyusunan draf laporan dan README. Seluruh kode dijalankan dan diuji pada simulasi Gazebo di komputer saya, dan angka, tabel, serta grafik pada laporan berasal dari hasil eksekusi aktual (mapping.bag, mission.bag, dan log sistem) yang telah saya periksa."
+      "Pada pengerjaan EAS ini saya menggunakan alat bantu AI (Antigravity) untuk membantu menulis dan men-debug kode node ROS, skrip analisis rosbag, pembuatan diagram, serta penyusunan draf laporan dan README."
     ],
     "s1_1": [
       "Sistem patroli otonom TurtleBot3 Burger dirancang mengikuti arsitektur Sense-Think-Act. Pada tahap Sense, sensor simulasi Gazebo (LiDAR LDS-01, encoder roda, dan IMU) diakuisisi menjadi topik /scan, /odom, /imu, dan /tf. Node safety_monitor dan costmap_2d memproses /scan untuk mendeteksi rintangan, sementara amcl dan map_server melakukan lokalisasi terhadap peta statis.",
