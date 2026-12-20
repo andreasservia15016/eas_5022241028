@@ -4,8 +4,8 @@ Navigasi otonom TurtleBot3 Burger di dunia `turtlebot3_house` (Gazebo, ROS 1 Noe
 robot mengunjungi titik patroli secara berurutan, menghindari rintangan, lalu kembali ke titik awal.
 
 - Nama / NRP : Andreas Agung Servia Pintarta / 5022241028
-- Video demo : __LINK_YOUTUBE__
-- Rosbag     : __LINK_CLOUD__
+- Video demo : https://youtu.be/HHPiIOjZhig?si=kLocCuCVIbwGswl4
+- Rosbag     : https://drive.google.com/drive/folders/1nk_MPNlszHVOvMEaJP0Cs_L-Sk8RwQW0?usp=sharing
 
 ## Prasyarat
 Ubuntu 20.04, ROS Noetic (desktop-full), Gazebo.
