@@ -1,15 +1,14 @@
 # Semua koordinat dalam frame "map" (meter), yaw dalam radian.
-# Frame map berawal di posisi robot saat gmapping dimulai (= posisi spawn Gazebo),
-# sehingga titik awal robot = (0, 0, 0) selama spawn tidak diubah.
+# Posisi spawn default turtlebot3_house di Gazebo adalah (-3.0, 1.0, 0.0).
 home:
   name: HOME
   room: Titik awal
-  x: 0.0
-  y: 0.0
+  x: -3.0
+  y: 1.0
   yaw: 0.0
 
 patrol_points:
-  - {name: P1, room: TODO-RUANG-A, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
-  - {name: P2, room: TODO-RUANG-B, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
-  - {name: P3, room: TODO-RUANG-C, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
-  - {name: P4, room: TODO-RUANG-A, x: 0.0, y: 0.0, yaw: 0.0}   # TODO-HUMAN
+  - {name: P1, room: Ruang Tengah Utara, x: -1.5, y: 4.2, yaw: 1.57}
+  - {name: P2, room: Kamar Tidur 1, x: -6.2, y: 4.2, yaw: 3.14}
+  - {name: P3, room: Kamar Tidur 2, x: -6.3, y: -2.0, yaw: -1.57}
+  - {name: P4, room: Ruang Tengah Selatan, x: -2.0, y: 0.8, yaw: 0.0}

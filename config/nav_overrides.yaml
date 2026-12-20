@@ -1,9 +1,12 @@
 move_base:
   global_costmap:
     inflation_layer:
-      inflation_radius: 0.50
-      cost_scaling_factor: 5.0
+      inflation_radius: 0.40
+      cost_scaling_factor: 6.0
   local_costmap:
     inflation_layer:
-      inflation_radius: 0.50
-      cost_scaling_factor: 5.0
+      inflation_radius: 0.28
+      cost_scaling_factor: 10.0
+  DWAPlannerROS:
+    xy_goal_tolerance: 0.20
+    yaw_goal_tolerance: 0.40
