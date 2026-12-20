@@ -1,0 +1,23 @@
+path:        bags/mission.bag
+version:     2.0
+duration:    3:02s (182s)
+start:       Jan 01 1970 07:00:18.20 (18.20)
+end:         Jan 01 1970 07:03:21.19 (201.19)
+size:        9.3 MB
+messages:    20630
+compression: none [13/13 chunks]
+types:       eas_5022241028/ObstacleStatus           [6078d84571ce90ccb3a9faa2f39b4682]
+             geometry_msgs/PoseWithCovarianceStamped [953b798c0f514ff060a53a3498ce6246]
+             geometry_msgs/Twist                     [9f195f881246fdfa2798d1d3eebca84a]
+             nav_msgs/Odometry                       [cd5e73d190d741a2f92e81eda573aca7]
+             sensor_msgs/LaserScan                   [90c7ef2dc6895d81024acba2ac42f369]
+             std_msgs/String                         [992ce8a1687cec8c8bd883ec73ca41d1]
+             tf2_msgs/TFMessage                      [94810edda583a504dfda3829e70d7eec]
+topics:      /amcl_pose           138 msgs    : geometry_msgs/PoseWithCovarianceStamped
+             /cmd_vel            1266 msgs    : geometry_msgs/Twist                    
+             /obstacle_status     913 msgs    : eas_5022241028/ObstacleStatus          
+             /odom               5490 msgs    : nav_msgs/Odometry                      
+             /patrol_status        12 msgs    : std_msgs/String                        
+             /scan                915 msgs    : sensor_msgs/LaserScan                  
+             /tf                11895 msgs    : tf2_msgs/TFMessage                      (3 connections)
+             /tf_static             1 msg     : tf2_msgs/TFMessage

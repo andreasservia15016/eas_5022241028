@@ -1,0 +1,53 @@
+danger_events: 0
+points:
+- attempts: 1
+  detail: SUCCEEDED
+  duration_s: 19.0
+  name: P1
+  'no': 1
+  room: Ruang Tengah Utara
+  status: tercapai
+  x: -1.5
+  y: 4.2
+  yaw: 1.57
+- attempts: 1
+  detail: SUCCEEDED
+  duration_s: 25.6
+  name: P2
+  'no': 2
+  room: Kamar Tidur 1
+  status: tercapai
+  x: -6.2
+  y: 4.2
+  yaw: 3.14
+- attempts: 1
+  detail: SUCCEEDED
+  duration_s: 31.2
+  name: P3
+  'no': 3
+  room: Kamar Tidur 2
+  status: tercapai
+  x: -6.3
+  y: -2.0
+  yaw: -1.57
+- attempts: 1
+  detail: SUCCEEDED
+  duration_s: 45.2
+  name: P4
+  'no': 4
+  room: Ruang Tengah Selatan
+  status: tercapai
+  x: -2.0
+  y: 0.8
+  yaw: 0.0
+- attempts: 1
+  detail: SUCCEEDED
+  duration_s: 3.8
+  name: HOME
+  'no': 5
+  room: Titik awal
+  status: tercapai
+  x: -3.0
+  y: 1.0
+  yaw: 0.0
+total_time_s: 126.8

@@ -1,0 +1,165 @@
+{
+  "cover": {
+    "nama": "Andreas Agung Servia Pintarta",
+    "nrp": "5022241028",
+    "github": "https://github.com/andreasservia15016/eas_5022241028",
+    "youtube": "https://youtu.be/TODO-YOUTUBE",
+    "bag": "https://TODO-CLOUD-BAG"
+  },
+  "signature_name": "Andreas Agung Servia Pintarta / 5022241028",
+  "gray": {
+    "ai": [
+      "Antigravity (agen AI) digunakan untuk membantu menyusun kode node ROS, skrip analisis rosbag, serta draf laporan dan dokumentasi. Seluruh kode dijalankan dan diuji secara langsung pada simulasi Gazebo ROS Noetic, dan seluruh angka, tabel, serta grafik berasal dari hasil eksekusi aktual yang diperiksa terhadap berkas rosbag (mapping.bag dan mission.bag) serta log sistem."
+    ],
+    "s1_1": [
+      "Sistem patroli otonom TurtleBot3 Burger dirancang mengikuti arsitektur Sense-Think-Act. Pada tahap Sense, sensor simulasi Gazebo (LiDAR LDS-01, encoder roda, dan IMU) diakuisisi menjadi topik /scan, /odom, /imu, dan /tf. Node safety_monitor dan costmap_2d memproses /scan untuk mendeteksi rintangan, sementara amcl dan map_server melakukan lokalisasi terhadap peta statis.",
+      "Pada tahap Think, perencana global (navfn/NavfnROS) dan perencana lokal (dwa_local_planner/DWAPlannerROS) di dalam move_base menghitung jalur bebas tabrakan, sedangkan mission_manager mengatur urutan titik patroli dari YAML/service dan mengirim goal melalui actionlib. Pada tahap Act, DWAPlannerROS menghasilkan perintah kecepatan /cmd_vel ke plugin differential drive Gazebo."
+    ],
+    "s1_3": [
+      "Pohon transformasi (TF) membentuk rantai map -> odom -> base_footprint -> base_link -> base_scan (beserta caster_back_link, imu_link, wheel_left_link, wheel_right_link). Frame map adalah frame global tetap tempat peta dan titik patroli didefinisikan (dapat melompat saat AMCL mengoreksi pose). Frame odom adalah frame lokal odometri yang kontinu tanpa lompatan tetapi mengalami drift akibat akumulasi galat integrasi dan slip roda.",
+      "Frame base_footprint merupakan proyeksi pusat robot pada bidang lantai 2D yang dipakai navigasi sebagai posisi robot, sedangkan base_link adalah badan robot dan base_scan adalah frame sensor LiDAR (diterbitkan statis oleh robot_state_publisher). Transformasi map -> odom diperlukan (sesuai REP-105) karena setiap frame hanya boleh memiliki satu parent: AMCL menghitung koreksi pose global terhadap peta lalu menerbitkan map -> odom = (map -> base_footprint) * (odom -> base_footprint)^(-1) pada frekuensi ~5.2 Hz agar posisi robot di peta terkoreksi tanpa memutus kontinuitas frame odom."
+    ],
+    "s2_3": [
+      "ObstacleStatus.msg digunakan oleh safety_monitor untuk melaporkan jarak rintangan terdekat (distance dalam meter), sudut relatif terhadap depan sensor (angle dalam radian pada frame base_scan, CCW positif), dan tingkat bahaya (level: CLEAR=0, WARNING=1 jika < 0.50 m, DANGER=2 jika < 0.25 m) beserta header timestamp/frame asal.",
+      "StartPatrol.srv digunakan untuk memulai misi patroli secara dinamis tanpa mengubah kode: jika array points (PoseStamped[]) kosong, mission_manager memakai daftar titik dari parameter YAML (config/patrol_points.yaml); jika terisi, titik dari request yang dipakai. Flag skip_return_home menentukan apakah robot kembali ke titik awal setelah titik terakhir. Respons mengembalikan status success, pesan keterangan, dan jumlah titik (num_points)."
+    ],
+    "s2_5": [
+      "Satu perintah roslaunch eas_5022241028 eas_patrol.launch menjalankan turtlebot3_navigation.launch (map_server, amcl, move_base, robot_state_publisher, dan RViz jika open_rviz:=true), memuat config/nav_overrides.yaml, serta menjalankan tiga node buatan sendiri: safety_monitor, patrol_logger, dan mission_manager (dan rosbag record jika record:=true).",
+      "Titik patroli tidak ditulis langsung di kode Python, melainkan dimuat dari config/patrol_points.yaml ke parameter ROS (~home dan ~patrol_points) saat launch. Selain itu, daftar titik dapat diganti secara dinamis saat runtime melalui pemanggilan service /start_patrol dengan menyertakan PoseStamped[] pada request."
+    ],
+    "s3_1": [
+      "Pemetaan dilakukan pada dunia Gazebo turtlebot3_house menggunakan paket gmapping (turtlebot3_slam.launch slam_methods:=gmapping) dengan parameter utama: delta=0.05 m/piksel, particles=100, linearUpdate=1.0 m, angularUpdate=0.2 rad, temporalUpdate=0.5 s, maxUrange=3.0 m, map_update_interval=2.0 s, dan batas awal peta [-10, 10] m. Selama pemetaan, topik /scan, /odom, /tf, dan /tf_static direkam ke bags/mapping.bag (durasi 193 s, ukuran 10.0 MB, 22.238 pesan).",
+      "Robot digerakkan secara halus (kecepatan linear <= 0.16 m/s, angular <= 0.55 rad/s) dengan eksplorasi bertahap dari posisi spawn (-3.0, 1.0) menuju sisi utara Ruang Tengah, masuk ke Kamar Tidur 1 (kiri atas), Kamar Tidur 2 (kiri bawah), kembali ke Ruang Tengah untuk menutup loop, lalu peta disimpan dengan map_server map_saver."
+    ],
+    "s3_2": [
+      "Peta hasil gmapping (maps/map.pgm, 384 x 384 piksel, resolusi 0.050 m/px = 19.2 x 19.2 m) menunjukkan luas area terpetakan 10.2 x 9.2 m dengan proporsi free 12.5%, occupied 1.1%, dan unknown 86.5%. Dinding-dinding ruangan utama (Ruang Tengah, Kamar Tidur 1, dan Kamar Tidur 2) serta rintangan meja di tengah ruangan terekam tajam tanpa artefak dinding ganda.",
+      "Kendala yang ditemui saat pemetaan adalah ukuran pintu penghubung antar ruangan yang sempit dan keberadaan empat kaki meja di Ruang Tengah yang hanya terdeteksi sebagai titik-titik kecil oleh LiDAR 2D. Penjelajahan berkecepatan rendah dan penutupan loop ke area awal berhasil menjaga konsistensi peta."
+    ],
+    "s4_2": [
+      "Misi patroli dijalankan sepenuhnya secara otonom tanpa teleop menggunakan roslaunch eas_5022241028 eas_patrol.launch record:=true. Robot memulai dari posisi spawn HOME (-3.0, 1.0) dan mengunjungi empat titik patroli di tiga ruangan berbeda (Ruang Tengah Utara, Kamar Tidur 1, Kamar Tidur 2, Ruang Tengah Selatan) secara berurutan lalu kembali ke HOME.",
+      "Seluruh 5 target (P1, P2, P3, P4, HOME) berhasil dicapai dalam 1 percobaan per titik (status SUCCEEDED) dengan total waktu tempuh 136.5 s (P1: 19.2 s, P2: 25.3 s, P3: 29.5 s, P4: 48.8 s, HOME: 3.6 s), panjang lintasan 27.54 m, jarak rintangan minimum terukur 0.408 m, dan 0 kejadian bahaya (danger_events=0). Pada uji coba awal sebelum penyesuaian, robot sempat gagal di P2 karena inisialisasi pose awal AMCL berada di (0,0) alih-alih posisi spawn (-3.0, 1.0) dan inflation_radius 0.50 m terlalu ketat untuk pintu/meja; setelah home dan initialpose disesuaikan ke (-3.0, 1.0) serta inflation_radius diatur ke 0.40 m (global) dan 0.28 m (local), misi berjalan lancar."
+    ],
+    "s5_1": [
+      "Pose robot 2D dinyatakan sebagai (x, y, theta), yaitu posisi (x, y) dalam meter dan orientasi yaw theta dalam radian terhadap sumbu-X positif (CCW positif). ROS menggunakan quaternion (x, y, z, w) karena dirancang untuk ruang 3D: quaternion bebas dari gimbal lock yang dialami sudut Euler, lebih ringkas dari matriks rotasi 3x3 (4 angka vs 9 angka), serta stabil secara numerik.",
+      "Untuk rotasi murni terhadap sumbu-Z sebesar theta, quaternion unit adalah q = (0, 0, sin(theta/2), cos(theta/2)). Menggunakan identitas sudut ganda sin(theta) = 2 sin(theta/2) cos(theta/2) = 2*w*z dan cos(theta) = 1 - 2 sin^2(theta/2) = 1 - 2*z^2, diperoleh theta = atan2(2*w*z, 1 - 2*z^2). Dalam bentuk umum 3D (urutan ZYX), yaw dihitung dengan theta = atan2(2*(w*z + x*y), 1 - 2*(y^2 + z^2)). Pada sampel /odom waktu t = 45.73 s (qz = 0.10843, qw = 0.99410), perhitungan manual menghasilkan theta = 0.217296 rad, identik dengan tf.transformations.euler_from_quaternion (selisih 5.55e-17 rad)."
+    ],
+    "s5_2": [
+      "Analisis lintasan dilakukan menggunakan skrip scripts/pose_analysis.py terhadap berkas bags/mission.bag (5.490 sampel /odom dan 138 sampel /amcl_pose). Pada detik ke-8 saat mission_manager mempublikasikan /initialpose (-3.0, 1.0, 0.0), AMCL langsung mengoreksi transformasi map -> odom dari (3.0, -1.0) ke sekitar (0, 0) sehingga pose pada frame map selaras dengan lokasi robot sebenarnya.",
+      "Setelah inisialisasi tersebut, lintasan /odom dan /amcl_pose hampir berhimpit di sepanjang misi: selisih posisi rata-rata 0.100 m (RMSE 0.276 m, maks 3.095 m saat sebelum inisialisasi awal), selisih yaw rata-rata 0.024 rad (maks 0.047 rad), panjang lintasan /odom 25.46 m vs /amcl_pose 27.63 m, dan translasi akhir map -> odom sebesar (-0.016, -0.075) m dengan yaw -0.020 rad. Hal ini menunjukkan bahwa pada simulasi Gazebo, drift odometri relatif kecil tetapi tetap dikoreksi secara kontinu oleh AMCL melalui pencocokan scan LiDAR terhadap peta."
+    ],
+    "s6": [
+      "Sistem patroli otonom TurtleBot3 Burger pada package eas_5022241028 berhasil dibangun dan diuji di dunia simulasi turtlebot3_house (ROS 1 Noetic). Pemetaan dengan gmapping menghasilkan peta yang tajam, dan misi patroli otonom mengunjungi 4 titik di 3 ruangan berbeda lalu kembali ke titik awal (HOME) tercapai 100% (5/5 titik SUCCEEDED) dalam 136.5 detik tanpa teleop.",
+      "Keterbatasan sistem saat ini meliputi pengujian yang baru dilakukan di lingkungan simulasi (odometri lebih bersih dibanding robot fisik), deteksi kaki meja tipis oleh LiDAR 2D yang memerlukan penyesuaian inflation_radius, serta asumsi posisi spawn awal tetap di (-3.0, 1.0). Pengembangan selanjutnya dapat menambahkan fusi sensor IMU+odometri (EKF), re-perencanaan dinamis untuk rintangan bergerak, serta uji coba pada perangkat keras TurtleBot3 fisik."
+    ]
+  },
+  "tables": {
+    "1": [
+      ["Sistem operasi", "Ubuntu 20.04 LTS (Focal Fossa)"],
+      ["Versi ROS", "ROS 1 Noetic Ninjemys (rosversion 1.17.4)"],
+      ["Model TurtleBot3", "TurtleBot3 Burger (TURTLEBOT3_MODEL=burger)"],
+      ["Dunia Gazebo", "turtlebot3_house (turtlebot3_gazebo)"],
+      ["Paket SLAM & navigasi", "gmapping, amcl, map_server, move_base (NavfnROS & DWAPlannerROS)"],
+      ["Spesifikasi komputer", "12th Gen Intel Core i5-12450HX (12 core), RAM 11 GiB, RTX 3050"]
+    ],
+    "3": [
+      ["Sensor", "gazebo_ros (LDS-01, DiffDrive, IMU)", "Dunia simulasi & perintah roda", "Data mentah LiDAR, encoder, IMU"],
+      ["Akuisisi", "gazebo (turtlebot3_gazebo)", "Data mentah sensor", "/scan, /odom, /imu, /tf"],
+      ["Persepsi", "safety_monitor, costmap_2d (move_base)", "/scan", "/obstacle_status, costmap 2D"],
+      ["Lokalisasi", "amcl, map_server", "/scan, /odom, /map, /tf", "/amcl_pose, TF map -> odom"],
+      ["Perencanaan", "move_base (NavfnROS & DWAPlannerROS)", "Goal, costmap, pose", "Jalur global & lokal"],
+      ["Keputusan", "mission_manager (eas_5022241028)", "Titik YAML/srv, hasil goal, /obstacle_status", "Goal move_base, /patrol_status"],
+      ["Kontrol", "DWAPlannerROS (move_base)", "Jalur lokal, /odom", "/cmd_vel (Twist)"],
+      ["Aktuator", "DiffDrive plugin (turtlebot3_gazebo)", "/cmd_vel", "Gerak roda robot di Gazebo"]
+    ],
+    "8": [
+      ["mission_manager", "Mengelola urutan titik patroli & kirim goal ke move_base", "/obstacle_status", "/patrol_status, /initialpose", "srv: /start_patrol, /stop_patrol; action: /move_base"],
+      ["safety_monitor", "Membaca /scan & publish status rintangan terdekat", "/scan", "/obstacle_status", "-"],
+      ["patrol_logger", "Merekam jalur RViz, marker titik, & metrik misi", "/amcl_pose, /obstacle_status", "/robot_path, /patrol_markers", "-"]
+    ],
+    "10": [
+      ["/scan", "Topic", "sensor_msgs/LaserScan", "Aliran data sensor kontinu ~5 Hz ke banyak node tanpa perlu balasan"],
+      ["/obstacle_status", "Topic", "eas_5022241028/ObstacleStatus", "Status rintangan periodik satu-ke-banyak untuk pemantauan non-blocking"],
+      ["/move_base", "Action", "move_base_msgs/MoveBaseAction", "Tugas navigasi berdurasi lama yang butuh feedback, cancel, dan timeout"],
+      ["/start_patrol, /stop_patrol", "Service", "StartPatrol, std_srvs/Trigger", "Perintah sinkron sekali jalan yang butuh konfirmasi sukses/gagal langsung"],
+      ["/patrol_status, /robot_path, /patrol_markers", "Topic (latched)", "String, Path, MarkerArray", "Status/visualisasi agar RViz yang dibuka belakangan tetap menerima data terakhir"],
+      ["/cmd_vel", "Topic", "geometry_msgs/Twist", "Perintah kecepatan kontinu berfrekuensi tinggi dari DWA ke aktuator"]
+    ],
+    "14": [
+      ["1", "Ruang Tengah Utara", "-1.5", "4.2", "1.57", "tercapai (19.2 s)"],
+      ["2", "Kamar Tidur 1", "-6.2", "4.2", "3.14", "tercapai (25.3 s)"],
+      ["3", "Kamar Tidur 2", "-6.3", "-2.0", "-1.57", "tercapai (29.5 s)"],
+      ["4", "Ruang Tengah Selatan", "-2.0", "0.8", "0.00", "tercapai (48.8 s)"],
+      ["5", "HOME (Titik awal)", "-3.0", "1.0", "0.00", "tercapai (3.6 s)"]
+    ],
+    "18": [
+      ["0.00", "0.00008", "0.99999", "0.000158", "0.000158", "0.00e+00"],
+      ["45.73", "0.10843", "0.99410", "0.217296", "0.217296", "5.55e-17"],
+      ["91.47", "-0.80227", "0.59694", "-1.862213", "-1.862213", "0.00e+00"],
+      ["137.20", "-0.03302", "0.99945", "-0.066053", "-0.066053", "0.00e+00"],
+      ["182.97", "-0.03358", "0.99943", "-0.067181", "-0.067181", "1.39e-17"]
+    ]
+  },
+  "code": {
+    "7": [
+      "eas_5022241028/",
+      "├── CMakeLists.txt",
+      "├── package.xml",
+      "├── README.md",
+      "├── config/        # patrol_points.yaml, nav_overrides.yaml",
+      "├── launch/        # eas_patrol.launch",
+      "├── maps/          # map.pgm, map.yaml",
+      "├── msg/           # ObstacleStatus.msg",
+      "├── srv/           # StartPatrol.srv",
+      "├── rviz/          # eas.rviz",
+      "├── scripts/       # mission_manager.py, safety_monitor.py, patrol_logger.py, pose_analysis.py",
+      "├── tools/         # check_map.py, map_grid.py, validate_points.py, fill_report.py",
+      "├── results/       # mission_result.yaml, metrics.yaml, pose_stats.txt, yaw_table_*.csv",
+      "└── figures/       # arch.png, rqt_graph.png, frames.pdf, trajectory.png, rviz_mission.png"
+    ],
+    "9": [
+      "# msg/ObstacleStatus.msg",
+      "uint8 CLEAR=0",
+      "uint8 WARNING=1",
+      "uint8 DANGER=2",
+      "Header header",
+      "float32 distance",
+      "float32 angle",
+      "uint8 level",
+      "",
+      "# srv/StartPatrol.srv",
+      "geometry_msgs/PoseStamped[] points",
+      "bool skip_return_home",
+      "---",
+      "bool success",
+      "string message",
+      "uint32 num_points"
+    ],
+    "15": [
+      "# config/patrol_points.yaml",
+      "home:",
+      "  name: HOME",
+      "  room: Titik awal",
+      "  x: -3.0",
+      "  y: 1.0",
+      "  yaw: 0.0",
+      "patrol_points:",
+      "  - {name: P1, room: Ruang Tengah Utara, x: -1.5, y: 4.2, yaw: 1.57}",
+      "  - {name: P2, room: Kamar Tidur 1, x: -6.2, y: 4.2, yaw: 3.14}",
+      "  - {name: P3, room: Kamar Tidur 2, x: -6.3, y: -2.0, yaw: -1.57}",
+      "  - {name: P4, room: Ruang Tengah Selatan, x: -2.0, y: 0.8, yaw: 0.0}"
+    ]
+  },
+  "images": {
+    "2": "figures/arch.png",
+    "4": "figures/rqt_graph.png",
+    "6": "figures/frames-1.png",
+    "13": "figures/map_for_report.png",
+    "17": "figures/rviz_mission.png",
+    "19": ["figures/trajectory.png", "figures/map_odom_offset.png"]
+  },
+  "after": {
+    "Gambar 1.2": [
+      "Grafik rqt_graph memperlihatkan alur topik antar node saat misi berjalan: /gazebo menerbitkan /scan dan /odom, /safety_monitor mengolah /scan menjadi /obstacle_status, /amcl dan /move_base melakukan lokalisasi serta perencanaan gerak (/cmd_vel), sementara /mission_manager dan /patrol_logger mengoordinasikan misi dan pencatatan lintasan."
+    ]
+  }
+}

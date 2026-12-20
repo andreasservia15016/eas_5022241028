@@ -1,0 +1,7 @@
+Jumlah sampel /odom      : 5490
+Jumlah sampel /amcl_pose : 138
+Selisih posisi odom-amcl : rata2 0.100 m, maks 3.095 m, RMSE 0.276 m
+Selisih yaw   odom-amcl  : rata2 0.024 rad, maks 0.047 rad
+Panjang lintasan odom    : 25.46 m
+Panjang lintasan amcl    : 27.63 m
+map->odom: translasi akhir (-0.016, -0.075) m, yaw akhir -0.020 rad; translasi maks 3.094 m

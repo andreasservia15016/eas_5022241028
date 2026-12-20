@@ -1,0 +1,12 @@
+/amcl
+/gazebo
+/gazebo_gui
+/map_server
+/mission_manager
+/move_base
+/patrol_logger
+/robot_state_publisher
+/rosbag_mission
+/rosout
+/rviz_1797776892816250908
+/safety_monitor
