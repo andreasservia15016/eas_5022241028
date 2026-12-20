@@ -1,0 +1,7 @@
+berkas      : map.pgm
+ukuran      : 384 x 384 px = 19.2 x 19.2 m (res 0.050 m/px)
+origin      : [-10.0, -10.0, 0.0]
+free        : 12.5 %
+occupied    : 1.1 %
+unknown     : 86.5 %
+area terpetakan (bounding box): 10.2 x 9.2 m

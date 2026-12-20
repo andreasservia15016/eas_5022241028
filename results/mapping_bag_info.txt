@@ -1,0 +1,15 @@
+path:        bags/mapping.bag
+version:     2.0
+duration:    3:13s (193s)
+start:       Jan 01 1970 07:00:10.38 (10.38)
+end:         Jan 01 1970 07:03:23.73 (203.73)
+size:        10.0 MB
+messages:    22238
+compression: none [13/13 chunks]
+types:       nav_msgs/Odometry     [cd5e73d190d741a2f92e81eda573aca7]
+             sensor_msgs/LaserScan [90c7ef2dc6895d81024acba2ac42f369]
+             tf2_msgs/TFMessage    [94810edda583a504dfda3829e70d7eec]
+topics:      /odom         5801 msgs    : nav_msgs/Odometry    
+             /scan          967 msgs    : sensor_msgs/LaserScan
+             /tf          15469 msgs    : tf2_msgs/TFMessage    (3 connections)
+             /tf_static       1 msg     : tf2_msgs/TFMessage
